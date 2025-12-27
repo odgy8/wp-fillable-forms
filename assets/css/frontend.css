@@ -1,0 +1,416 @@
+/* Reset and base styles */
+.fillable-form-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu,
+    Cantarell, "Helvetica Neue", sans-serif;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .fillable-form-container {
+    margin: 1rem;
+    padding: 1rem;
+  }
+}
+
+/* Header */
+.fillable-form-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e5e5e5;
+}
+
+.fillable-form-title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.3;
+}
+
+@media (max-width: 768px) {
+  .fillable-form-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Action buttons */
+.fillable-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .fillable-form-actions {
+    flex-direction: column;
+  }
+}
+
+.fillable-form-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  line-height: 1;
+}
+
+@media (max-width: 600px) {
+  .fillable-form-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem 1.25rem;
+  }
+}
+
+.fillable-form-btn:focus {
+  outline: 3px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+.fillable-form-btn-primary {
+  background: #0066cc;
+  color: #ffffff;
+}
+
+.fillable-form-btn-primary:hover {
+  background: #0052a3;
+}
+
+.fillable-form-btn-secondary {
+  background: #f5f5f5;
+  color: #333333;
+  border-color: #cccccc;
+}
+
+.fillable-form-btn-secondary:hover {
+  background: #e5e5e5;
+  border-color: #999999;
+}
+
+.btn-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Notice messages */
+.fillable-form-notice {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-radius: 6px;
+  display: none;
+}
+
+.fillable-form-notice.show {
+  display: block;
+}
+
+.fillable-form-notice.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.fillable-form-notice.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.fillable-form-notice.info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* Form styles */
+.fillable-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Form field container */
+.fillable-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: visible;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Labels */
+.fillable-form-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  display: block;
+}
+
+.required-indicator {
+  color: #d32f2f;
+  margin-left: 0.25rem;
+}
+
+/* Text inputs */
+.fillable-form-input,
+.fillable-form-textarea,
+.fillable-form-select {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 2px solid #cccccc;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1a1a1a;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.fillable-form-input:focus,
+.fillable-form-textarea:focus,
+.fillable-form-select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.fillable-form-input:invalid,
+.fillable-form-textarea:invalid,
+.fillable-form-select:invalid {
+  border-color: #d32f2f;
+}
+
+.fillable-form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Select dropdown */
+.fillable-form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 12px;
+  padding-right: 2.5rem;
+}
+
+/* Radio and checkbox groups */
+.fillable-form-radio-group,
+.fillable-form-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.fillable-form-radio-label,
+.fillable-form-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.fillable-form-radio-label:hover,
+.fillable-form-checkbox-label:hover {
+  background: #f5f5f5;
+}
+
+.fillable-form-radio,
+.fillable-form-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.fillable-form-radio:focus,
+.fillable-form-checkbox:focus {
+  outline: 3px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+.fillable-form-radio-label span,
+.fillable-form-checkbox-label span {
+  font-size: 1rem;
+  color: #1a1a1a;
+}
+
+/* Date picker */
+.fillable-form-datepicker {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23666' d='M11 3V2H9v1H7V2H5v1H1v11h14V3h-4zM3 5h10v7H3V5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px;
+  padding-right: 2.5rem;
+}
+
+/* Footer */
+.fillable-form-footer {
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #e5e5e5;
+}
+
+.fillable-form-privacy-notice {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #646970;
+  margin: 0;
+  text-align: center;
+}
+
+.fillable-form-privacy-notice a {
+  color: #0066cc;
+  text-decoration: underline;
+}
+
+.fillable-form-privacy-notice a:hover {
+  color: #0052a3;
+}
+
+.fillable-form-privacy-notice a:focus {
+  outline: 3px solid #4a90e2;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Auto-save status */
+.fillable-form-autosave-status {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #f0f9ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #1e40af;
+}
+
+.fillable-form-autosave-status.show {
+  display: flex;
+}
+
+.autosave-icon {
+  font-size: 1.25rem;
+}
+
+/* Print styles */
+@media print {
+  .fillable-form-header,
+  .fillable-form-actions,
+  .fillable-form-footer,
+  .fillable-form-autosave-status {
+    display: none !important;
+  }
+
+  .fillable-form-container {
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .fillable-form-field {
+    page-break-inside: avoid;
+  }
+
+  .fillable-form-input,
+  .fillable-form-textarea,
+  .fillable-form-select {
+    border: 1px solid #000;
+    background: #fff;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .fillable-form-input,
+  .fillable-form-textarea,
+  .fillable-form-select {
+    border-width: 3px;
+  }
+
+  .fillable-form-btn {
+    border-width: 3px;
+  }
+}
+
+/* Focus visible for better keyboard navigation */
+.fillable-form *:focus-visible {
+  outline: 3px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+/* Loading overlay */
+.fillable-form-loading {
+  position: relative;
+}
+
+.fillable-form-loading::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Flatpickr date picker z-index and positioning fix */
+.flatpickr-calendar {
+  z-index: 99999 !important;
+  position: fixed !important;
+}
+
+.flatpickr-calendar.open {
+  z-index: 99999 !important;
+}
+
+/* Ensure the datepicker specifically can escape overflow */
+.fillable-form-field-date {
+  position: relative;
+  overflow: visible !important;
+}
